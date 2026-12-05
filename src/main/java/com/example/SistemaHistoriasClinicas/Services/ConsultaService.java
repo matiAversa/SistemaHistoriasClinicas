@@ -11,7 +11,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Service
 public class ConsultaService {
@@ -38,6 +40,25 @@ public class ConsultaService {
         if (paciente == null) {
             log.error("No existe el paciente de la consulta. id={}", pacienteId);
             throw new IllegalArgumentException("No existe el paciente de la consulta.");
+        }
+
+        if (valoresLaboratorio != null) {
+            Set<Integer> datosUsados = new HashSet<>();
+            for (ValorDatoLaboratorio valor : valoresLaboratorio) {
+                // SQLite no tiene la restricción única (consulta, dato): Hibernate no puede
+                // agregarla con ALTER TABLE, así que se valida acá.
+                if (valor.getDatoLaboratorio() != null
+                        && valor.getDatoLaboratorio().getId() != null
+                        && !datosUsados.add(valor.getDatoLaboratorio().getId())) {
+                    log.error("Dato de laboratorio repetido en la consulta. id={}", valor.getDatoLaboratorio().getId());
+                    throw new IllegalArgumentException("Un dato de laboratorio se cargó más de una vez en la consulta.");
+                }
+                if (valor.getId() != null) {
+                    // Un valor con id ya pertenece a otra consulta: guardarlo lo movería.
+                    log.error("Se intentó reutilizar un valor de laboratorio ya guardado. id={}", valor.getId());
+                    throw new IllegalArgumentException("El valor de laboratorio ya pertenece a otra consulta.");
+                }
+            }
         }
 
         consulta.setPaciente(paciente);

@@ -1,10 +1,9 @@
 package com.example.SistemaHistoriasClinicas;
 
+import com.example.SistemaHistoriasClinicas.Soporte.PruebaConBaseDeDatos;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
-class SistemaHistoriasClinicasApplicationTests {
+class SistemaHistoriasClinicasApplicationTests extends PruebaConBaseDeDatos {
 
 	@Test
 	void contextLoads() {

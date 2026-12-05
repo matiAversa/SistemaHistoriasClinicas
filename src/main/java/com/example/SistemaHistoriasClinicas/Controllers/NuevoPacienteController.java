@@ -14,15 +14,22 @@ import javafx.scene.control.TextFormatter;
 import javafx.stage.Stage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.config.ConfigurableBeanFactory;
 import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.Period;
-import java.time.format.DateTimeParseException;
+import java.time.DateTimeException;
 
+/**
+ * Prototype: cada vez que se carga la vista se crea un controlador nuevo, así no
+ * queda estado (paciente, valores de laboratorio, etc.) de una pantalla anterior.
+ */
 @Component
+@Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
 public class NuevoPacienteController {
 
     private static final Logger log = LoggerFactory.getLogger(NuevoPacienteController.class);
@@ -128,7 +135,7 @@ public class NuevoPacienteController {
             int edad = Period.between(nacimiento, hoy).getYears();
             edadInput.setText(String.valueOf(edad));
 
-        } catch (NumberFormatException | DateTimeParseException e) {
+        } catch (NumberFormatException | DateTimeException e) {
             edadInput.clear();
         }
     }
@@ -224,7 +231,7 @@ public class NuevoPacienteController {
                 return false;
             }
 
-        } catch (NumberFormatException | DateTimeParseException e) {
+        } catch (NumberFormatException | DateTimeException e) {
             AlertClass.mostrarMensaje(
                     "Fecha inválida",
                     "Ingresá una fecha de nacimiento válida."

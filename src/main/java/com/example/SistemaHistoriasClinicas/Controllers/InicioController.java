@@ -1,5 +1,6 @@
 package com.example.SistemaHistoriasClinicas.Controllers;
 
+import com.example.SistemaHistoriasClinicas.Alertas.AlertClass;
 import com.example.SistemaHistoriasClinicas.Models.Paciente;
 import com.example.SistemaHistoriasClinicas.Services.PacienteService;
 import javafx.fxml.FXML;
@@ -12,13 +13,20 @@ import javafx.scene.control.TextFormatter;
 import javafx.stage.Stage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.config.ConfigurableBeanFactory;
 import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.util.List;
 
+/**
+ * Prototype: cada vez que se carga la vista se crea un controlador nuevo, así no
+ * queda estado (paciente, valores de laboratorio, etc.) de una pantalla anterior.
+ */
 @Component
+@Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
 public class InicioController {
 
     private static final Logger log = LoggerFactory.getLogger(InicioController.class);
@@ -160,10 +168,6 @@ public class InicioController {
     }
 
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
-        Alert alerta = new Alert(tipo);
-        alerta.setTitle(titulo);
-        alerta.setHeaderText(null);
-        alerta.setContentText(mensaje);
-        alerta.showAndWait();
+        AlertClass.mostrarMensaje(tipo, titulo, mensaje);
     }
 }
