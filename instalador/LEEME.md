@@ -5,27 +5,36 @@ Los instaladores incluyen Java: el comprador no necesita instalar nada más.
 genera en su propio sistema operativo.
 
 Antes de la primera vez: crear las claves de licencia con `GeneradorLicencias/generar.sh`
-(la clave pública tiene que estar en `src/main/resources/licencia/clave-publica.pem`).
+**en tu computadora principal** (la clave pública queda en
+`src/main/resources/licencia/clave-publica.pem`).
 
-## Windows (.exe) — se arma en una PC con Windows
+## Windows (.exe)
 
-Requisitos: JDK 21 o superior y **WiX Toolset 3.14** (https://wixtoolset.org) con su
-carpeta `bin` en el PATH.
+### Armarlo (en una PC con Windows tuya)
 
-```
-instalador\construir-windows.bat
-```
+1. Copiá la carpeta del proyecto a la PC (incluye `src\main\resources\licencia\clave-publica.pem`;
+   **no** copies `GeneradorLicencias\claves`).
+2. Doble clic en `instalador\construir-windows.bat`.
+   - Si falta Java 21, .NET Framework 3.5 o WiX, los instala solo con winget
+     (pide permiso de administrador y necesita internet la primera vez).
+   - Al terminar abre la carpeta con el instalador:
+     `target\instalador\salida\Historias Clínicas-1.0.0.exe`.
 
-Al instalar en la PC del comprador:
+No ejecutes el generador de licencias en esa PC: crearía claves nuevas y las licencias
+que emitas no funcionarían con ese instalador.
 
-1. Ejecutar el `.exe` (pide permisos de administrador).
-2. En "carpeta de instalación" elegir **`C:\SistemaHistoriasClinicas`**
-   (por defecto propone `C:\Program Files\SistemaHistoriasClinicas`).
-3. Queda el acceso directo **Historias Clínicas** en el escritorio y en el menú inicio.
+### Instalar en la PC del comprador
 
-Los datos (base, adjuntos, licencia, registros) se guardan siempre en
-`C:\SistemaHistoriasClinicas\Datos`, se haya instalado donde se haya instalado el programa.
-Desinstalar o actualizar la app **no borra** esa carpeta.
+1. Doble clic en el `.exe`. Si aparece "Windows protegió su PC": **Más información →
+   Ejecutar de todas formas** (pasa porque el instalador no tiene firma digital comercial).
+2. **Siguiente → Instalar → Sí** (permiso de administrador) → **Finalizar**.
+   No hay que elegir nada.
+3. Abrir **Historias Clínicas** desde el escritorio y activar (código de equipo ↔ código de
+   activación).
+
+- Programa: `C:\Program Files\Historias Clínicas`.
+- Datos (base, adjuntos, licencia, registros): `C:\SistemaHistoriasClinicas\Datos`.
+  Desinstalar o actualizar la app **no borra** esa carpeta. Es lo que hay que respaldar.
 
 ## Linux (.deb) y macOS (.dmg)
 
@@ -44,7 +53,8 @@ Los instaladores quedan en `target/instalador/salida/`.
 
 ## Versión nueva
 
-Cambiar `VERSION` en `construir.sh` y `construir-windows.bat` (formato `1.2.3`).
+Cambiar `VERSION` en `construir.sh` y `construir-windows.bat` (formato `1.2.3`) y ejecutar el
+instalador nuevo en la PC del comprador: reemplaza al anterior y conserva datos y licencia.
 En Windows **no** cambiar `UPGRADE_UUID`: es lo que hace que la versión nueva reemplace a la anterior.
 
 ## Ícono

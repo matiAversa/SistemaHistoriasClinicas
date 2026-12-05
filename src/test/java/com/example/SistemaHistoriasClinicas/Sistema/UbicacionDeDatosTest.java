@@ -23,7 +23,7 @@ class UbicacionDeDatosTest {
     @Test
     void instaladaEnWindowsUsaLaRaizDelDiscoDelSistema() {
         Path datos = UbicacionDeDatos.resolver(
-                Map.of("jpackage.app-path", "C:\\SistemaHistoriasClinicas\\Historias Clínicas.exe"),
+                Map.of("jpackage.app-path", "C:\\Program Files\\Historias Clínicas\\Historias Clínicas.exe"),
                 Map.of("SystemDrive", "D:"), SistemaOperativo.WINDOWS);
 
         assertThat(datos).isEqualTo(Path.of("D:\\", "SistemaHistoriasClinicas", "Datos"));

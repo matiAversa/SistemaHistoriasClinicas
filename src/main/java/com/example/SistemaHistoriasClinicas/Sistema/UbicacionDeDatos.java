@@ -8,7 +8,8 @@ import java.util.Map;
  *
  * <ul>
  *   <li>App instalada en Windows: {@code C:\SistemaHistoriasClinicas\Datos} (en el disco
- *       del sistema). El programa se instala en {@code C:\SistemaHistoriasClinicas}.</li>
+ *       del sistema). El programa se instala en Archivos de programa; los datos no
+ *       dependen de dónde esté el programa.</li>
  *   <li>App instalada en Linux o macOS: {@code ~/SistemaHistoriasClinicas} (un usuario
  *       común no puede crear carpetas en la raíz "/").</li>
  *   <li>Desarrollo ({@code ./mvnw javafx:run}): {@code DataBaseSQLite} del proyecto.</li>
