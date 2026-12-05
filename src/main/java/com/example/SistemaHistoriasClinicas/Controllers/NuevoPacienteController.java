@@ -261,9 +261,7 @@ public class NuevoPacienteController {
                     .getScene()
                     .getWindow();
 
-            ventanaActual.setScene(new Scene(inicio, 600, 500));
-            ventanaActual.setTitle("Sistema de Historias Clínicas");
-            ventanaActual.centerOnScreen();
+            Ventanas.mostrar(ventanaActual, inicio, "Sistema de Historias Clínicas");
 
         } catch (IOException e) {
             log.error("No se pudo volver al inicio", e);

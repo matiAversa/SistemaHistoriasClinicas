@@ -108,18 +108,7 @@ public class InicioController {
                     .getScene()
                     .getWindow();
 
-            Scene nuevaEscena = new Scene(nuevaVista);
-
-            ventanaActual.setScene(nuevaEscena);
-            ventanaActual.setTitle("Nuevo paciente");
-
-            ventanaActual.setWidth(850);
-            ventanaActual.setHeight(800);
-            ventanaActual.setMinWidth(850);
-            ventanaActual.setMinHeight(800);
-
-            ventanaActual.centerOnScreen();
-            ventanaActual.show();
+            Ventanas.mostrar(ventanaActual, nuevaVista, "Nuevo paciente");
 
         } catch (IOException e) {
             log.error("No se pudo abrir la pantalla de nuevo paciente", e);
@@ -148,14 +137,7 @@ public class InicioController {
                     .getScene()
                     .getWindow();
 
-            ventanaActual.setScene(new Scene(informacionPaciente));
-            ventanaActual.setTitle("Información del paciente");
-            ventanaActual.setWidth(1220);
-            ventanaActual.setHeight(860);
-            ventanaActual.setMinWidth(1100);
-            ventanaActual.setMinHeight(820);
-            ventanaActual.centerOnScreen();
-            ventanaActual.show();
+            Ventanas.mostrar(ventanaActual, informacionPaciente, "Información del paciente");
 
         } catch (IOException e) {
             log.error("No se pudo abrir la pantalla de información del paciente", e);

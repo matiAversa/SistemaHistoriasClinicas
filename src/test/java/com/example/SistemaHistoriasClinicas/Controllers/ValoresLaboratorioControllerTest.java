@@ -21,7 +21,7 @@ class ValoresLaboratorioControllerTest extends PruebaDeVista {
 
     private Stage abrirLaboratorio(Paciente paciente) {
         return abrir("ValoresLaboratorio", ValoresLaboratorioController.class,
-                c -> c.preparar(paciente, "Datos", "Diagnóstico", valores));
+                c -> c.preparar(paciente, "Datos", "Diagnóstico", valores, List.of()));
     }
 
     private void seleccionar(Stage ventana, String nombreDato) {

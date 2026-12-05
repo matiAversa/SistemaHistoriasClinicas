@@ -27,6 +27,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
+import java.nio.file.Path;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -49,6 +50,7 @@ public class ValoresLaboratorioController {
     private String datosDeConsulta;
     private String diagnostico;
     private List<ValorDatoLaboratorio> valores = new ArrayList<>();
+    private List<Path> adjuntos = new ArrayList<>();
 
     @FXML
     private ListView<ValorDatoLaboratorio> valoresLista;
@@ -125,11 +127,13 @@ public class ValoresLaboratorioController {
             Paciente paciente,
             String datosDeConsulta,
             String diagnostico,
-            List<ValorDatoLaboratorio> valores) {
+            List<ValorDatoLaboratorio> valores,
+            List<Path> adjuntos) {
         this.paciente = paciente;
         this.datosDeConsulta = datosDeConsulta;
         this.diagnostico = diagnostico;
         this.valores = valores == null ? new ArrayList<>() : valores;
+        this.adjuntos = adjuntos == null ? new ArrayList<>() : adjuntos;
         valoresLista.getItems().setAll(this.valores);
     }
 
@@ -199,19 +203,13 @@ public class ValoresLaboratorioController {
             controller.setPaciente(paciente);
             controller.setTextosConsulta(datosDeConsulta, diagnostico);
             controller.setValoresLaboratorio(valores);
+            controller.setAdjuntos(adjuntos);
 
             Stage ventanaActual = (Stage) valorInput
                     .getScene()
                     .getWindow();
 
-            ventanaActual.setScene(new Scene(nuevaConsulta));
-            ventanaActual.setTitle("Nueva consulta");
-            ventanaActual.setWidth(850);
-            ventanaActual.setHeight(900);
-            ventanaActual.setMinWidth(850);
-            ventanaActual.setMinHeight(860);
-            ventanaActual.centerOnScreen();
-            ventanaActual.show();
+            Ventanas.mostrar(ventanaActual, nuevaConsulta, "Nueva consulta");
 
         } catch (IOException e) {
             log.error("No se pudo volver a la nueva consulta", e);

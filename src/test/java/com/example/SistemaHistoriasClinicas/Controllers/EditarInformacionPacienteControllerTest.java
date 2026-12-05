@@ -13,7 +13,7 @@ class EditarInformacionPacienteControllerTest extends PruebaDeVista {
 
     private Stage abrirEdicion(Paciente paciente) {
         return abrir("EditarInformacionPaciente", EditarInformacionPacienteController.class,
-                c -> c.preparar(paciente, "Datos previos", "Diagnóstico previo", List.of()));
+                c -> c.preparar(paciente, "Datos previos", "Diagnóstico previo", List.of(), List.of()));
     }
 
     @Test

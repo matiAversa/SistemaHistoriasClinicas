@@ -140,14 +140,7 @@ public class InformacionPacienteController {
                     .getScene()
                     .getWindow();
 
-            ventanaActual.setScene(new Scene(informacionConsulta));
-            ventanaActual.setTitle("Información de la consulta");
-            ventanaActual.setWidth(850);
-            ventanaActual.setHeight(900);
-            ventanaActual.setMinWidth(850);
-            ventanaActual.setMinHeight(860);
-            ventanaActual.centerOnScreen();
-            ventanaActual.show();
+            Ventanas.mostrar(ventanaActual, informacionConsulta, "Información de la consulta");
 
         } catch (IOException e) {
             log.error("No se pudo abrir la información de la consulta", e);
@@ -172,14 +165,7 @@ public class InformacionPacienteController {
                     .getScene()
                     .getWindow();
 
-            ventanaActual.setScene(new Scene(nuevaConsulta));
-            ventanaActual.setTitle("Nueva consulta");
-            ventanaActual.setWidth(850);
-            ventanaActual.setHeight(900);
-            ventanaActual.setMinWidth(850);
-            ventanaActual.setMinHeight(860);
-            ventanaActual.centerOnScreen();
-            ventanaActual.show();
+            Ventanas.mostrar(ventanaActual, nuevaConsulta, "Nueva consulta");
 
         } catch (IOException e) {
             log.error("No se pudo abrir la pantalla de nueva consulta", e);
@@ -201,9 +187,7 @@ public class InformacionPacienteController {
                     .getScene()
                     .getWindow();
 
-            ventanaActual.setScene(new Scene(inicio, 600, 500));
-            ventanaActual.setTitle("Sistema de Historias Clínicas");
-            ventanaActual.centerOnScreen();
+            Ventanas.mostrar(ventanaActual, inicio, "Sistema de Historias Clínicas");
 
         } catch (IOException e) {
             log.error("No se pudo volver al inicio", e);

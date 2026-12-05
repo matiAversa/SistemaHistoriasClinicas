@@ -34,3 +34,6 @@ build/
 
 ### Logs ###
 logs/
+
+### Adjuntos de pacientes (datos sensibles, no van al repositorio) ###
+DataBaseSQLite/adjuntos/

@@ -3,70 +3,85 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="TOP_CENTER"
-      spacing="20"
-      prefWidth="760"
-      prefHeight="860"
-      stylesheets="@../Styles/NuevaConsultaStyle.css"
-      styleClass="nueva-consulta-root"
-      xmlns="http://javafx.com/javafx/21"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.example.SistemaHistoriasClinicas.Controllers.NuevaConsultaController">
+<ScrollPane fitToWidth="true"
+            hbarPolicy="NEVER"
+            prefWidth="760"
+            prefHeight="860"
+            stylesheets="@../Styles/NuevaConsultaStyle.css"
+            styleClass="nueva-consulta-scroll"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.SistemaHistoriasClinicas.Controllers.NuevaConsultaController">
 
-    <padding>
-        <Insets top="35" right="45" bottom="35" left="45"/>
-    </padding>
+    <VBox alignment="TOP_CENTER"
+          spacing="20"
+          styleClass="nueva-consulta-root">
 
-    <Label text="Nueva consulta" styleClass="titulo"/>
+        <padding>
+            <Insets top="35" right="45" bottom="35" left="45"/>
+        </padding>
 
-    <GridPane hgap="20" vgap="14" styleClass="formulario">
+        <Label text="Nueva consulta" styleClass="titulo"/>
 
-        <columnConstraints>
-            <ColumnConstraints minWidth="170" prefWidth="190"/>
-            <ColumnConstraints minWidth="280" prefWidth="420" hgrow="ALWAYS"/>
-        </columnConstraints>
+        <GridPane hgap="20" vgap="14" styleClass="formulario">
 
-        <Label text="Datos de la consulta:" styleClass="campo-label"
-               GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <columnConstraints>
+                <ColumnConstraints minWidth="170" prefWidth="190"/>
+                <ColumnConstraints minWidth="280" prefWidth="420" hgrow="ALWAYS"/>
+            </columnConstraints>
 
-        <TextArea fx:id="datosDeConsultaInput"
-                  promptText="Ingrese los datos de la consulta"
-                  wrapText="true"
-                  prefRowCount="6"
-                  styleClass="texto-largo-input"
-                  GridPane.columnIndex="1"
-                  GridPane.rowIndex="0"/>
+            <Label text="Datos de la consulta:" styleClass="campo-label"
+                   GridPane.columnIndex="0" GridPane.rowIndex="0"/>
 
-        <Label text="Diagnóstico:" styleClass="campo-label"
-               GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextArea fx:id="datosDeConsultaInput"
+                      promptText="Ingrese los datos de la consulta"
+                      wrapText="true"
+                      prefRowCount="6"
+                      styleClass="texto-largo-input"
+                      GridPane.columnIndex="1"
+                      GridPane.rowIndex="0"/>
 
-        <TextArea fx:id="diagnosticoInput"
-                  promptText="Ingrese el diagnóstico"
-                  wrapText="true"
-                  prefRowCount="6"
-                  styleClass="texto-largo-input"
-                  GridPane.columnIndex="1"
-                  GridPane.rowIndex="1"/>
-    </GridPane>
+            <Label text="Diagnóstico:" styleClass="campo-label"
+                   GridPane.columnIndex="0" GridPane.rowIndex="1"/>
 
-    <Button text="Datos de laboratorio"
-            onAction="#abrirValoresLaboratorio"
-            styleClass="boton-editar"/>
+            <TextArea fx:id="diagnosticoInput"
+                      promptText="Ingrese el diagnóstico"
+                      wrapText="true"
+                      prefRowCount="6"
+                      styleClass="texto-largo-input"
+                      GridPane.columnIndex="1"
+                      GridPane.rowIndex="1"/>
+        </GridPane>
 
-    <Button text="Editar medicación y actividad física"
-            onAction="#editarInformacionPaciente"
-            styleClass="boton-editar"/>
+        <VBox alignment="TOP_CENTER" spacing="10">
+            <Label text="Archivos adjuntos (opcional)" styleClass="titulo-seccion"/>
+            <ListView fx:id="adjuntosLista" styleClass="adjuntos-lista"/>
+            <Button text="Adjuntar archivos"
+                    onAction="#adjuntarArchivos"
+                    styleClass="boton-editar"/>
+        </VBox>
 
-    <Button text="Aceptar"
-            onAction="#aceptarConsulta"
-            styleClass="boton-aceptar"/>
+        <Button text="Datos de laboratorio"
+                onAction="#abrirValoresLaboratorio"
+                styleClass="boton-editar"/>
 
-    <Button text="Volver"
-            onAction="#volverAInformacionPaciente"
-            styleClass="boton-volver"/>
-</VBox>
+        <Button text="Editar medicación y actividad física"
+                onAction="#editarInformacionPaciente"
+                styleClass="boton-editar"/>
+
+        <Button text="Aceptar"
+                onAction="#aceptarConsulta"
+                styleClass="boton-aceptar"/>
+
+        <Button text="Volver"
+                onAction="#volverAInformacionPaciente"
+                styleClass="boton-volver"/>
+    </VBox>
+</ScrollPane>

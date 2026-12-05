@@ -2,6 +2,8 @@ package com.example.SistemaHistoriasClinicas;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Rectangle2D;
+import javafx.stage.Screen;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -15,6 +17,11 @@ import org.springframework.context.ConfigurableApplicationContext;
 public class Main extends Application {
 
     private static final Logger log = LoggerFactory.getLogger(Main.class);
+
+    private static final double TAMANO_RESTAURADO_ANCHO = 1220;
+    private static final double TAMANO_RESTAURADO_ALTO = 860;
+    private static final double TAMANO_MINIMO_ANCHO = 900;
+    private static final double TAMANO_MINIMO_ALTO = 650;
 
     private ConfigurableApplicationContext springContext;
 
@@ -41,6 +48,18 @@ public class Main extends Application {
 
         stage.setTitle("Sistema de Historias Clínicas");
         stage.setScene(scene);
+
+        // Tamaño al "restaurar" la ventana: grande, pero sin pasarse de la pantalla.
+        Rectangle2D escritorio = Screen.getPrimary().getVisualBounds();
+        stage.setWidth(Math.min(TAMANO_RESTAURADO_ANCHO, escritorio.getWidth()));
+        stage.setHeight(Math.min(TAMANO_RESTAURADO_ALTO, escritorio.getHeight()));
+        stage.setMinWidth(Math.min(TAMANO_MINIMO_ANCHO, escritorio.getWidth()));
+        stage.setMinHeight(Math.min(TAMANO_MINIMO_ALTO, escritorio.getHeight()));
+        stage.centerOnScreen();
+
+        // Arranca maximizada. Al cambiar de pantalla se conservan tamaño y posición
+        // (ver Controllers.Ventanas).
+        stage.setMaximized(true);
         stage.show();
     }
 

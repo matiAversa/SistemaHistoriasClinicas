@@ -1,9 +1,13 @@
 package com.example.SistemaHistoriasClinicas.Soporte;
 
+import com.example.SistemaHistoriasClinicas.Adjuntos.AbridorDeArchivos;
+import com.example.SistemaHistoriasClinicas.Adjuntos.AlmacenamientoDeAdjuntos;
+import com.example.SistemaHistoriasClinicas.Adjuntos.SelectorDeArchivos;
 import com.example.SistemaHistoriasClinicas.Models.Consulta;
 import com.example.SistemaHistoriasClinicas.Models.DatoLaboratorio;
 import com.example.SistemaHistoriasClinicas.Models.Paciente;
 import com.example.SistemaHistoriasClinicas.Models.ValorDatoLaboratorio;
+import com.example.SistemaHistoriasClinicas.Repositories.ArchivoAdjuntoRepository;
 import com.example.SistemaHistoriasClinicas.Repositories.ConsultaRepository;
 import com.example.SistemaHistoriasClinicas.Repositories.DatoLaboratorioRepository;
 import com.example.SistemaHistoriasClinicas.Repositories.PacienteRepository;
@@ -14,6 +18,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.util.FileSystemUtils;
+
+import java.io.IOException;
+import java.nio.file.Path;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -40,16 +49,38 @@ public abstract class PruebaConBaseDeDatos {
     protected DatoLaboratorioRepository datoLaboratorioRepository;
 
     @Autowired
+    protected ArchivoAdjuntoRepository archivoAdjuntoRepository;
+
+    @Autowired
+    protected AlmacenamientoDeAdjuntos almacenamientoDeAdjuntos;
+
+    @Autowired
     protected PacienteService pacienteService;
+
+    /**
+     * Simulados en todos los tests (así comparten un único contexto de Spring):
+     * ningún test abre la ventana de archivos ni el navegador de verdad.
+     */
+    @MockitoBean
+    protected SelectorDeArchivos selectorDeArchivos;
+
+    @MockitoBean
+    protected AbridorDeArchivos abridorDeArchivos;
 
     @Autowired
     protected ConsultaService consultaService;
 
     @BeforeEach
-    void limpiarBaseDeDatos() {
+    void limpiarBaseDeDatos() throws IOException {
+        archivoAdjuntoRepository.deleteAllInBatch();
         valorDatoLaboratorioRepository.deleteAllInBatch();
         consultaRepository.deleteAllInBatch();
         pacienteRepository.deleteAllInBatch();
+        FileSystemUtils.deleteRecursively(almacenamientoDeAdjuntos.getCarpetaBase());
+    }
+
+    protected Path carpetaDeAdjuntos() {
+        return almacenamientoDeAdjuntos.getCarpetaBase();
     }
 
     protected Paciente crearPaciente(String documento) {

@@ -96,3 +96,39 @@
     -fx-border-color: #155c38;
     -fx-translate-y: 1px;
 }
+
+/* Archivos adjuntos */
+.adjuntos-contenedor {
+    -fx-pref-width: 610px;
+    -fx-max-width: 610px;
+    -fx-padding: 10px 14px;
+    -fx-spacing: 6px;
+    -fx-background-color: #f0faf4;
+    -fx-border-color: #8dccaa;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+}
+
+.adjunto-link {
+    -fx-font-size: 14px;
+    -fx-text-fill: #1b6fb8;
+    -fx-padding: 2px 0;
+    -fx-cursor: hand;
+}
+
+.adjunto-link:visited {
+    -fx-text-fill: #5b3d99;
+}
+
+.sin-adjuntos {
+    -fx-font-size: 14px;
+    -fx-text-fill: #7d8c83;
+}
+
+.informacion-consulta-scroll,
+.informacion-consulta-scroll > .viewport {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}

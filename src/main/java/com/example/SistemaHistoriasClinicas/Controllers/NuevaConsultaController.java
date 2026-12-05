@@ -1,5 +1,7 @@
 package com.example.SistemaHistoriasClinicas.Controllers;
 
+import com.example.SistemaHistoriasClinicas.Adjuntos.SelectorDeArchivos;
+import com.example.SistemaHistoriasClinicas.Adjuntos.TipoDeArchivo;
 import com.example.SistemaHistoriasClinicas.Alertas.AlertClass;
 import com.example.SistemaHistoriasClinicas.Models.Consulta;
 import com.example.SistemaHistoriasClinicas.Models.Paciente;
@@ -7,10 +9,17 @@ import com.example.SistemaHistoriasClinicas.Models.ValorDatoLaboratorio;
 import com.example.SistemaHistoriasClinicas.Services.ConsultaService;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextFormatter;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.stage.Stage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,6 +29,8 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,9 +48,11 @@ public class NuevaConsultaController {
     private static final String TEXTO_INICIAL = "Sin Datos";
 
     private final ConsultaService consultaService;
+    private final SelectorDeArchivos selectorDeArchivos;
     private final ApplicationContext applicationContext;
     private Paciente paciente;
     private List<ValorDatoLaboratorio> valoresLaboratorio = new ArrayList<>();
+    private List<Path> adjuntos = new ArrayList<>();
 
     @FXML
     private TextArea datosDeConsultaInput;
@@ -47,8 +60,15 @@ public class NuevaConsultaController {
     @FXML
     private TextArea diagnosticoInput;
 
-    public NuevaConsultaController(ConsultaService consultaService, ApplicationContext applicationContext) {
+    @FXML
+    private ListView<Path> adjuntosLista;
+
+    public NuevaConsultaController(
+            ConsultaService consultaService,
+            SelectorDeArchivos selectorDeArchivos,
+            ApplicationContext applicationContext) {
         this.consultaService = consultaService;
+        this.selectorDeArchivos = selectorDeArchivos;
         this.applicationContext = applicationContext;
     }
 
@@ -58,6 +78,34 @@ public class NuevaConsultaController {
         configurarLimiteDeCaracteres(diagnosticoInput);
         datosDeConsultaInput.setText(TEXTO_INICIAL);
         diagnosticoInput.setText(TEXTO_INICIAL);
+
+        adjuntosLista.setPlaceholder(new Label("Sin archivos adjuntos"));
+        adjuntosLista.setCellFactory(lista -> new ListCell<>() {
+            private final Label nombre = new Label();
+            private final Button quitar = new Button("Quitar");
+            private final HBox fila = new HBox(10, nombre, quitar);
+
+            {
+                nombre.setMaxWidth(Double.MAX_VALUE);
+                HBox.setHgrow(nombre, Priority.ALWAYS);
+                quitar.getStyleClass().add("boton-quitar");
+                fila.setAlignment(Pos.CENTER_LEFT);
+                quitar.setOnAction(evento -> quitarAdjunto(getItem()));
+            }
+
+            @Override
+            protected void updateItem(Path archivo, boolean empty) {
+                super.updateItem(archivo, empty);
+                if (empty || archivo == null) {
+                    setText(null);
+                    setGraphic(null);
+                    return;
+                }
+                nombre.setText(archivo.getFileName().toString());
+                setText(null);
+                setGraphic(fila);
+            }
+        });
     }
 
     public void setTextosConsulta(String datosDeConsulta, String diagnostico) {
@@ -73,6 +121,52 @@ public class NuevaConsultaController {
         this.valoresLaboratorio = valoresLaboratorio == null
                 ? new ArrayList<>()
                 : valoresLaboratorio;
+    }
+
+    public void setAdjuntos(List<Path> adjuntos) {
+        this.adjuntos = adjuntos == null ? new ArrayList<>() : adjuntos;
+        adjuntosLista.getItems().setAll(this.adjuntos);
+    }
+
+    @FXML
+    private void adjuntarArchivos() {
+        List<Path> elegidos = selectorDeArchivos.elegirAdjuntos(datosDeConsultaInput.getScene().getWindow());
+
+        List<String> noPermitidos = new ArrayList<>();
+        List<String> repetidos = new ArrayList<>();
+        for (Path elegido : elegidos) {
+            Path archivo = elegido.toAbsolutePath().normalize();
+            if (!TipoDeArchivo.esPermitido(archivo)) {
+                noPermitidos.add(archivo.getFileName().toString());
+            } else if (adjuntos.contains(archivo)) {
+                repetidos.add(archivo.getFileName().toString());
+            } else {
+                adjuntos.add(archivo);
+            }
+        }
+        adjuntosLista.getItems().setAll(adjuntos);
+
+        if (!noPermitidos.isEmpty()) {
+            AlertClass.mostrarMensaje(
+                    "Archivo no permitido",
+                    "No se adjuntó: " + String.join(", ", noPermitidos)
+                            + ".\nSolo se permiten: " + TipoDeArchivo.extensionesPermitidas() + "."
+            );
+        }
+        if (!repetidos.isEmpty()) {
+            AlertClass.mostrarMensaje(
+                    "Archivo repetido",
+                    "Ya estaba adjuntado: " + String.join(", ", repetidos) + "."
+            );
+        }
+    }
+
+    private void quitarAdjunto(Path archivo) {
+        if (archivo == null) {
+            return;
+        }
+        adjuntos.remove(archivo);
+        adjuntosLista.getItems().setAll(adjuntos);
     }
 
     @FXML
@@ -100,7 +194,18 @@ public class NuevaConsultaController {
                 diagnosticoInput.getText().trim()
         );
 
-        Consulta guardada = consultaService.almacenarNuevaConsulta(consulta, valoresLaboratorio);
+        Consulta guardada;
+        try {
+            guardada = consultaService.almacenarNuevaConsulta(consulta, valoresLaboratorio, adjuntos);
+        } catch (IllegalArgumentException | UncheckedIOException e) {
+            // Por ejemplo, un adjunto que se borró o movió después de elegirlo.
+            log.error("No se pudo guardar la consulta", e);
+            AlertClass.mostrarMensaje(
+                    "No se pudo guardar la consulta",
+                    e.getMessage() + "\nRevisá los archivos adjuntos y volvé a intentar."
+            );
+            return;
+        }
         guardada.setPaciente(paciente);
 
         if (paciente.getConsultas() == null) {
@@ -135,21 +240,15 @@ public class NuevaConsultaController {
                     paciente,
                     datosDeConsultaInput.getText(),
                     diagnosticoInput.getText(),
-                    valoresLaboratorio
+                    valoresLaboratorio,
+                    adjuntos
             );
 
             Stage ventanaActual = (Stage) datosDeConsultaInput
                     .getScene()
                     .getWindow();
 
-            ventanaActual.setScene(new Scene(valoresLaboratorioVista));
-            ventanaActual.setTitle("Datos de laboratorio");
-            ventanaActual.setWidth(1180);
-            ventanaActual.setHeight(760);
-            ventanaActual.setMinWidth(1050);
-            ventanaActual.setMinHeight(700);
-            ventanaActual.centerOnScreen();
-            ventanaActual.show();
+            Ventanas.mostrar(ventanaActual, valoresLaboratorioVista, "Datos de laboratorio");
 
         } catch (IOException e) {
             log.error("No se pudo abrir la pantalla de datos de laboratorio", e);
@@ -184,21 +283,15 @@ public class NuevaConsultaController {
                     paciente,
                     datosDeConsultaInput.getText(),
                     diagnosticoInput.getText(),
-                    valoresLaboratorio
+                    valoresLaboratorio,
+                    adjuntos
             );
 
             Stage ventanaActual = (Stage) datosDeConsultaInput
                     .getScene()
                     .getWindow();
 
-            ventanaActual.setScene(new Scene(editarInformacion));
-            ventanaActual.setTitle("Editar información del paciente");
-            ventanaActual.setWidth(850);
-            ventanaActual.setHeight(700);
-            ventanaActual.setMinWidth(850);
-            ventanaActual.setMinHeight(700);
-            ventanaActual.centerOnScreen();
-            ventanaActual.show();
+            Ventanas.mostrar(ventanaActual, editarInformacion, "Editar información del paciente");
 
         } catch (IOException e) {
             log.error("No se pudo abrir la edición de la información del paciente", e);
@@ -235,14 +328,7 @@ public class NuevaConsultaController {
                     .getScene()
                     .getWindow();
 
-            ventanaActual.setScene(new Scene(informacionPaciente));
-            ventanaActual.setTitle("Información del paciente");
-            ventanaActual.setWidth(1220);
-            ventanaActual.setHeight(860);
-            ventanaActual.setMinWidth(1100);
-            ventanaActual.setMinHeight(820);
-            ventanaActual.centerOnScreen();
-            ventanaActual.show();
+            Ventanas.mostrar(ventanaActual, informacionPaciente, "Información del paciente");
 
         } catch (IOException e) {
             log.error("No se pudo volver a la información del paciente", e);

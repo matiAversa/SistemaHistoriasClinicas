@@ -173,3 +173,62 @@
     -fx-border-color: #155c38;
     -fx-translate-y: 1px;
 }
+
+/* Contenedor con scroll: la pantalla entra en monitores bajos */
+.nueva-consulta-scroll,
+.nueva-consulta-scroll > .viewport {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.titulo-seccion {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #176b42;
+}
+
+/* Archivos adjuntos */
+.adjuntos-lista {
+    -fx-pref-width: 610px;
+    -fx-max-width: 610px;
+    -fx-pref-height: 130px;
+    -fx-min-height: 130px;
+    -fx-max-height: 130px;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #b9d8c5;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+    -fx-padding: 6px;
+}
+
+.adjuntos-lista .list-cell {
+    -fx-font-size: 14px;
+    -fx-text-fill: #26332b;
+    -fx-background-color: transparent;
+    -fx-padding: 4px 10px;
+}
+
+.adjuntos-lista .placeholder .label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #9aa9a0;
+}
+
+.boton-quitar {
+    -fx-pref-height: 32px;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #238b55;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #238b55;
+    -fx-border-width: 1.5px;
+    -fx-background-radius: 16px;
+    -fx-border-radius: 16px;
+    -fx-cursor: hand;
+}
+
+.boton-quitar:hover {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #238b55;
+}

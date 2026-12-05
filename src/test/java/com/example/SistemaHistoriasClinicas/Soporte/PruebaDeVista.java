@@ -5,7 +5,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBase;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
@@ -117,14 +117,14 @@ public abstract class PruebaDeVista extends PruebaConBaseDeDatos {
             Parent raiz = ventana.getScene().getRoot();
             raiz.applyCss();
             raiz.layout();
-            Button boton = buscarBoton(raiz, textoBoton)
+            ButtonBase boton = buscarBoton(raiz, textoBoton)
                     .orElseThrow(() -> new AssertionError("No hay un botón \"" + textoBoton + "\" en " + ventana.getTitle()));
             boton.fire();
         });
     }
 
     protected boolean botonDeshabilitado(Stage ventana, String id) {
-        Button boton = nodo(ventana, id);
+        ButtonBase boton = nodo(ventana, id);
         return Fx.obtener(boton::isDisabled);
     }
 
@@ -196,13 +196,37 @@ public abstract class PruebaDeVista extends PruebaConBaseDeDatos {
         return "";
     }
 
-    private static Optional<Button> buscarBoton(Node nodo, String texto) {
-        if (nodo instanceof Button boton && texto.equals(boton.getText()) && boton.isVisible()) {
+    /** Indica si hay un botón o link con ese texto en la pantalla. */
+    protected boolean hayBoton(Stage ventana, String texto) {
+        return Fx.obtener(() -> {
+            Parent raiz = ventana.getScene().getRoot();
+            raiz.applyCss();
+            raiz.layout();
+            return buscarBoton(raiz, texto).isPresent();
+        });
+    }
+
+    /** Espera una alerta que se muestra en segundo plano (por ejemplo al abrir un archivo). */
+    protected Alerta esperarAlerta() throws InterruptedException {
+        long limite = System.currentTimeMillis() + 5000;
+        while (System.currentTimeMillis() < limite) {
+            synchronized (alertas) {
+                if (!alertas.isEmpty()) {
+                    return alertas.get(alertas.size() - 1);
+                }
+            }
+            Thread.sleep(50);
+        }
+        throw new AssertionError("No se mostró ninguna alerta");
+    }
+
+    private static Optional<ButtonBase> buscarBoton(Node nodo, String texto) {
+        if (nodo instanceof ButtonBase boton && texto.equals(boton.getText()) && boton.isVisible()) {
             return Optional.of(boton);
         }
         if (nodo instanceof Parent padre) {
             for (Node hijo : padre.getChildrenUnmodifiable()) {
-                Optional<Button> encontrado = buscarBoton(hijo, texto);
+                Optional<ButtonBase> encontrado = buscarBoton(hijo, texto);
                 if (encontrado.isPresent()) {
                     return encontrado;
                 }
