@@ -1,4 +1,4 @@
-package com.example.SistemaHistoriasClinicas.Adjuntos;
+package com.example.SistemaHistoriasClinicas.Sistema;
 
 import org.springframework.stereotype.Component;
 

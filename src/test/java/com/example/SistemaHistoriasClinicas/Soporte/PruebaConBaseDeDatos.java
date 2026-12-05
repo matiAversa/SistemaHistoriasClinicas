@@ -3,6 +3,9 @@ package com.example.SistemaHistoriasClinicas.Soporte;
 import com.example.SistemaHistoriasClinicas.Adjuntos.AbridorDeArchivos;
 import com.example.SistemaHistoriasClinicas.Adjuntos.AlmacenamientoDeAdjuntos;
 import com.example.SistemaHistoriasClinicas.Adjuntos.SelectorDeArchivos;
+import com.example.SistemaHistoriasClinicas.Controllers.Ventanas;
+import com.example.SistemaHistoriasClinicas.Licencias.CodigoDeEquipo;
+import com.example.SistemaHistoriasClinicas.Licencias.LicenciaService;
 import com.example.SistemaHistoriasClinicas.Models.Consulta;
 import com.example.SistemaHistoriasClinicas.Models.DatoLaboratorio;
 import com.example.SistemaHistoriasClinicas.Models.Paciente;
@@ -67,6 +70,13 @@ public abstract class PruebaConBaseDeDatos {
     @MockitoBean
     protected AbridorDeArchivos abridorDeArchivos;
 
+    /** El código de equipo es fijo en los tests: FirmadorDePrueba.EQUIPO. */
+    @MockitoBean
+    protected CodigoDeEquipo codigoDeEquipo;
+
+    @Autowired
+    protected LicenciaService licenciaService;
+
     @Autowired
     protected ConsultaService consultaService;
 
@@ -77,6 +87,10 @@ public abstract class PruebaConBaseDeDatos {
         consultaRepository.deleteAllInBatch();
         pacienteRepository.deleteAllInBatch();
         FileSystemUtils.deleteRecursively(almacenamientoDeAdjuntos.getCarpetaBase());
+
+        java.nio.file.Files.deleteIfExists(licenciaService.getArchivoLicencia());
+        Ventanas.setLicenciatario(null);
+        org.mockito.Mockito.when(codigoDeEquipo.obtener()).thenReturn(FirmadorDePrueba.EQUIPO);
     }
 
     protected Path carpetaDeAdjuntos() {

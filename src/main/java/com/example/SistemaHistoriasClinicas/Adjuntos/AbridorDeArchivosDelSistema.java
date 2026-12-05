@@ -1,5 +1,8 @@
 package com.example.SistemaHistoriasClinicas.Adjuntos;
 
+import com.example.SistemaHistoriasClinicas.Sistema.EjecutorDeComandos;
+import com.example.SistemaHistoriasClinicas.Sistema.SalidasDelSistema;
+import com.example.SistemaHistoriasClinicas.Sistema.SistemaOperativo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -26,21 +29,6 @@ import java.util.regex.Pattern;
  */
 @Component
 public class AbridorDeArchivosDelSistema implements AbridorDeArchivos {
-
-    public enum SistemaOperativo {
-        WINDOWS, MAC, LINUX;
-
-        public static SistemaOperativo actual() {
-            String nombre = System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
-            if (nombre.contains("win")) {
-                return WINDOWS;
-            }
-            if (nombre.contains("mac") || nombre.contains("darwin")) {
-                return MAC;
-            }
-            return LINUX;
-        }
-    }
 
     private static final List<String> NAVEGADORES_LINUX = List.of(
             "google-chrome", "google-chrome-stable", "firefox", "chromium", "chromium-browser",
@@ -181,10 +169,8 @@ public class AbridorDeArchivosDelSistema implements AbridorDeArchivos {
 
     // ------------------------------------------------- interpretación de salidas
 
-    /** Valor de una salida de "reg query", por ejemplo "ProgId    REG_SZ    ChromeHTML". */
     static Optional<String> valorDelRegistro(String salida) {
-        Matcher m = Pattern.compile("REG_(?:EXPAND_)?SZ\\s+(.+)").matcher(salida);
-        return m.find() ? Optional.of(m.group(1).trim()).filter(valor -> !valor.isEmpty()) : Optional.empty();
+        return SalidasDelSistema.valorDelRegistro(salida);
     }
 
     /** Ejecutable de un comando del registro, por ejemplo "\"C:\\...\\chrome.exe\" --single-argument %1". */

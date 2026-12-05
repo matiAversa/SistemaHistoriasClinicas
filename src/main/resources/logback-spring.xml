@@ -9,7 +9,7 @@
     </appender>
 
     <appender name="ARCHIVO_ERRORES" class="ch.qos.logback.core.FileAppender">
-        <file>logs/ejecucion-${inicioEjecucion}.txt</file>
+        <file>${app.logs:-logs}/ejecucion-${inicioEjecucion}.txt</file>
         <append>true</append>
         <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
             <level>ERROR</level>

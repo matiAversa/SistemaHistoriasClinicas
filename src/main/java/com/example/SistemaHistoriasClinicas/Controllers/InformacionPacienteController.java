@@ -187,7 +187,7 @@ public class InformacionPacienteController {
                     .getScene()
                     .getWindow();
 
-            Ventanas.mostrar(ventanaActual, inicio, "Sistema de Historias Clínicas");
+            Ventanas.mostrar(ventanaActual, inicio, Ventanas.TITULO_INICIO);
 
         } catch (IOException e) {
             log.error("No se pudo volver al inicio", e);

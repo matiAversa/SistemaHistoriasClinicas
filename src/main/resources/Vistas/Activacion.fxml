@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true"
+            fitToHeight="true"
+            hbarPolicy="NEVER"
+            prefWidth="760"
+            prefHeight="700"
+            stylesheets="@../Styles/ActivacionStyle.css"
+            styleClass="activacion-scroll"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.SistemaHistoriasClinicas.Controllers.ActivacionController">
+
+    <VBox alignment="CENTER" spacing="16" styleClass="activacion-root">
+
+        <padding>
+            <Insets top="35" right="45" bottom="35" left="45"/>
+        </padding>
+
+        <Label text="Activación del sistema" styleClass="titulo"/>
+
+        <Label text="Esta computadora todavía no está activada. Enviá el código de equipo a tu proveedor y cargá el código de activación que te devuelva."
+               wrapText="true"
+               styleClass="explicacion"/>
+
+        <Label fx:id="motivoLabel" wrapText="true" styleClass="motivo" managed="false" visible="false"/>
+
+        <VBox alignment="CENTER" spacing="8" styleClass="caja">
+            <Label text="Código de equipo" styleClass="campo-label"/>
+            <HBox alignment="CENTER" spacing="10">
+                <TextField fx:id="codigoEquipoValor" editable="false" styleClass="codigo-equipo"/>
+                <Button fx:id="copiarButton" text="Copiar" onAction="#copiarCodigoDeEquipo" styleClass="boton-secundario"/>
+            </HBox>
+            <Label fx:id="copiadoLabel" styleClass="copiado" managed="false" visible="false"/>
+        </VBox>
+
+        <VBox alignment="CENTER" spacing="8" styleClass="caja">
+            <Label text="Código de activación" styleClass="campo-label"/>
+            <TextArea fx:id="codigoActivacionInput"
+                      promptText="Pegá acá el código de activación (empieza con HC1.)"
+                      wrapText="true"
+                      prefRowCount="4"
+                      styleClass="codigo-activacion"/>
+            <HBox alignment="CENTER" spacing="14">
+                <Button fx:id="activarButton" text="Activar" onAction="#activar" styleClass="boton-principal"/>
+                <Button fx:id="cargarArchivoButton" text="Cargar archivo .lic" onAction="#cargarArchivo" styleClass="boton-secundario"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</ScrollPane>

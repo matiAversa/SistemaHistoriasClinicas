@@ -1,6 +1,7 @@
 package com.example.SistemaHistoriasClinicas.Adjuntos;
 
-import com.example.SistemaHistoriasClinicas.Adjuntos.AbridorDeArchivosDelSistema.SistemaOperativo;
+import com.example.SistemaHistoriasClinicas.Sistema.EjecutorDeComandos;
+import com.example.SistemaHistoriasClinicas.Sistema.SistemaOperativo;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;

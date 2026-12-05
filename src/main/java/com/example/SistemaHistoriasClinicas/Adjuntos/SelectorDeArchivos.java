@@ -8,6 +8,7 @@ import java.io.File;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /** Abre la ventana de archivos del sistema para elegir uno o varios adjuntos. */
 @Component
@@ -31,5 +32,14 @@ public class SelectorDeArchivos {
             return List.of();
         }
         return elegidos.stream().map(File::toPath).toList();
+    }
+
+    /** Para la pantalla de activación: elegir el archivo .lic que entregó el vendedor. */
+    public Optional<Path> elegirLicencia(Window ventana) {
+        FileChooser selector = new FileChooser();
+        selector.setTitle("Cargar archivo de licencia");
+        selector.getExtensionFilters().add(new FileChooser.ExtensionFilter("Licencia (*.lic)", "*.lic"));
+        File elegido = selector.showOpenDialog(ventana);
+        return Optional.ofNullable(elegido).map(File::toPath);
     }
 }

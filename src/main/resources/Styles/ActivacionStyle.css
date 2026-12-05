@@ -1,0 +1,137 @@
+.activacion-scroll,
+.activacion-scroll > .viewport {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.activacion-root {
+    -fx-background-color: #ffffff;
+}
+
+.titulo {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #176b42;
+}
+
+.explicacion {
+    -fx-font-size: 15px;
+    -fx-text-fill: #64746b;
+    -fx-max-width: 620px;
+    -fx-text-alignment: center;
+}
+
+.motivo {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #9a3412;
+    -fx-max-width: 620px;
+    -fx-padding: 10px 14px;
+    -fx-text-alignment: center;
+    -fx-background-color: #fff4ed;
+    -fx-border-color: #f3c7a8;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+}
+
+.caja {
+    -fx-max-width: 640px;
+    -fx-padding: 18px 22px;
+    -fx-background-color: #f0faf4;
+    -fx-border-color: #8dccaa;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+}
+
+.campo-label {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #35443b;
+}
+
+.codigo-equipo {
+    -fx-pref-width: 330px;
+    -fx-pref-height: 46px;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Monospaced";
+    -fx-alignment: center;
+    -fx-text-fill: #176b42;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #b9d8c5;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+}
+
+.copiado {
+    -fx-font-size: 13px;
+    -fx-text-fill: #238b55;
+}
+
+.codigo-activacion {
+    -fx-pref-width: 590px;
+    -fx-pref-height: 110px;
+    -fx-font-size: 13px;
+    -fx-font-family: "Monospaced";
+    -fx-text-fill: #26332b;
+    -fx-prompt-text-fill: #9aa9a0;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #b9d8c5;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+}
+
+.codigo-activacion .content {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12px;
+}
+
+.codigo-activacion:focused {
+    -fx-border-color: #27945c;
+    -fx-border-width: 2px;
+}
+
+.boton-principal {
+    -fx-pref-width: 200px;
+    -fx-pref-height: 44px;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #238b55;
+    -fx-background-radius: 22px;
+    -fx-border-radius: 22px;
+    -fx-cursor: hand;
+}
+
+.boton-principal:hover {
+    -fx-background-color: #1b7547;
+}
+
+.boton-principal:pressed {
+    -fx-background-color: #155c38;
+    -fx-translate-y: 1px;
+}
+
+.boton-secundario {
+    -fx-pref-height: 44px;
+    -fx-padding: 0 20px;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #238b55;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #238b55;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 22px;
+    -fx-background-radius: 22px;
+    -fx-cursor: hand;
+}
+
+.boton-secundario:hover {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #238b55;
+}

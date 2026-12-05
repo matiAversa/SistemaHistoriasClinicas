@@ -8,6 +8,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 import javafx.stage.Stage;
@@ -37,6 +38,9 @@ public class InicioController {
     @FXML
     private TextField documentoInput;
 
+    @FXML
+    private Label licenciaLabel;
+
     public InicioController(PacienteService pacienteService,ApplicationContext applicationContext) {
         this.pacienteService = pacienteService;
         this.applicationContext = applicationContext;
@@ -50,6 +54,12 @@ public class InicioController {
                     return texto.matches("\\d*") ? change : null;});
 
         documentoInput.setTextFormatter(soloNumeros);
+
+        String licenciatario = Ventanas.getLicenciatario();
+        boolean hayLicenciatario = licenciatario != null;
+        licenciaLabel.setText(hayLicenciatario ? "Licenciado a: " + licenciatario : "");
+        licenciaLabel.setVisible(hayLicenciatario);
+        licenciaLabel.setManaged(hayLicenciatario);
     }
 
     @FXML

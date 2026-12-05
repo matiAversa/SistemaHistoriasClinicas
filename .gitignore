@@ -37,3 +37,10 @@ logs/
 
 ### Adjuntos de pacientes (datos sensibles, no van al repositorio) ###
 DataBaseSQLite/adjuntos/
+
+### Generador de licencias: clave privada, registro y licencias emitidas (NUNCA al repositorio) ###
+GeneradorLicencias/claves/
+GeneradorLicencias/licencias-emitidas/
+
+### Licencia de esta computadora (cada instalación genera la suya) ###
+DataBaseSQLite/licencia.lic
